@@ -378,5 +378,21 @@ namespace ITFlow.UnitTests.Domain
                 "Somente chamados abertos podem ser cancelados.",
                 excecao.Message);
         }
+
+        [Fact]
+        public void CriarChamado_DeveGerarIdValido()
+        {
+            // Arrange & Act
+            var chamado = new Chamado(
+                "Não consigo acessar a internet",
+                "O computador está conectado à rede, mas não acessa a internet.",
+                Urgencia.Alta,
+                Impacto.Baixo);
+
+            // Assert
+            Assert.NotEqual(
+                Guid.Empty,
+                chamado.Id);
+        }
     }
 }

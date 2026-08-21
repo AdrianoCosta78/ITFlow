@@ -17,6 +17,7 @@ namespace ITFlow.Domain.Entities
         public Guid? TecnicoResponsavelId { get; private set; }
         public string? Solucao { get; private set; }
         public string? MotivoCancelamento { get; private set; }
+        public Guid Id { get; private set; }
 
         public Chamado(string titulo, string descricao, Urgencia urgencia, Impacto impacto)
         {
@@ -31,6 +32,7 @@ namespace ITFlow.Domain.Entities
                 throw new ArgumentException(
                     "A descrição do chamado é obrigatória.");
             }
+            Id = Guid.NewGuid();
 
             Titulo = titulo;
             Descricao = descricao;

@@ -1,0 +1,25 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Text;
+using ITFlow.Application.Interfaces.Repositories;
+using ITFlow.Domain.Entities;
+using ITFlow.Infrastructure.Persistence;
+
+namespace ITFlow.Infrastructure.Repositories;
+
+public class ChamadoRepository : IChamadoRepository
+{
+    private readonly ITFlowDbContext _context;
+
+    public ChamadoRepository(ITFlowDbContext context)
+    {
+        _context = context;
+    }
+
+    public async Task AdicionarAsync(Chamado chamado)
+    {
+        await _context.Chamados.AddAsync(chamado);
+
+        await _context.SaveChangesAsync();
+    }
+}
