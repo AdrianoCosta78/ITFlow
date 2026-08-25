@@ -12,5 +12,7 @@ namespace ITFlow.Application.Interfaces.Repositories
         Task <Chamado?> ObterPorIdAsync(Guid id);
 
         Task <IReadOnlyList<Chamado>> ListarAsync();
+
+        Task AtualizarAsync(Chamado chamado);
     }
 }

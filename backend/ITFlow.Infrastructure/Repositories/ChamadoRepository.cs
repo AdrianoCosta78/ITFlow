@@ -36,5 +36,10 @@ public class ChamadoRepository : IChamadoRepository
             .AsNoTracking()
             .ToListAsync();
     }
+    public async Task AtualizarAsync(Chamado chamado)
+    {
+        _context.Chamados.Update(chamado);
+        await _context.SaveChangesAsync();
+    }
 
 }

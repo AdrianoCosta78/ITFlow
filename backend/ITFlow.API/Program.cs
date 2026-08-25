@@ -5,6 +5,13 @@ using ITFlow.Infrastructure.Repositories;
 using ITFlow.Application.Features.Chamados.Commands.AbrirChamado;
 using ITFlow.Application.Features.Chamados.Queries.ObterChamadoPorId;
 using ITFlow.Application.Features.Chamados.Queries.ListarChamados;
+using ITFlow.Application.Features.Chamados.Commands.AssumirChamado;
+using ITFlow.Application.Features.Chamados.Commands.IniciarAtendimento;
+using ITFlow.Application.Features.Chamados.Commands.AguardarUsuario;
+using ITFlow.Application.Features.Chamados.Commands.RetomarAtendimento;
+using ITFlow.Application.Features.Chamados.Commands.ResolverChamado;
+using ITFlow.Application.Features.Chamados.Commands.FecharChamado;
+using ITFlow.Application.Features.Chamados.Commands.CancelarChamado;
 
 
 var builder = WebApplication.CreateBuilder(args);
@@ -18,13 +25,20 @@ builder.Services.AddDbContext<ITFlowDbContext>(options =>
 builder.Services.AddScoped<IChamadoRepository, ChamadoRepository>();
 builder.Services.AddScoped<ObterChamadoPorIdQueryHandler>();
 builder.Services.AddScoped<ListarChamadosQueryHandler>();
-
+builder.Services.AddScoped<AssumirChamadoCommandHandler>();
+builder.Services.AddScoped<
+    IniciarAtendimentoCommandHandler>();
 builder.Services.AddScoped<
     IHistoricoChamadoRepository,
     HistoricoChamadoRepository>();
 builder.Services.AddScoped<AbrirChamadoCommandHandler>();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
+builder.Services.AddScoped<AguardarUsuarioCommandHandler>();
+builder.Services.AddScoped<RetomarAtendimentoCommandHandler>();
+builder.Services.AddScoped<ResolverChamadoCommandHandler>();
+builder.Services.AddScoped<FecharChamadoCommandHandler>();
+builder.Services.AddScoped<CancelarChamadoCommandHandler>();
 
 
 var app = builder.Build();
