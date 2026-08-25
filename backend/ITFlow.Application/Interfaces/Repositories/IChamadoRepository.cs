@@ -8,5 +8,7 @@ namespace ITFlow.Application.Interfaces.Repositories
     public interface IChamadoRepository
     {
         Task AdicionarAsync(Chamado chamado);
+
+        Task <Chamado?> ObterPorIdAsync(Guid id);
     }
 }

@@ -4,6 +4,8 @@ using System.Text;
 using ITFlow.Application.Interfaces.Repositories;
 using ITFlow.Domain.Entities;
 using ITFlow.Infrastructure.Persistence;
+using Microsoft.EntityFrameworkCore;
+
 
 namespace ITFlow.Infrastructure.Repositories;
 
@@ -22,4 +24,11 @@ public class ChamadoRepository : IChamadoRepository
 
         await _context.SaveChangesAsync();
     }
+
+    public async Task<Chamado?> ObterPorIdAsync(Guid id)
+    {
+        return await _context.Chamados
+            .FirstOrDefaultAsync(chamado => chamado.Id == id);
+    }
+    
 }
