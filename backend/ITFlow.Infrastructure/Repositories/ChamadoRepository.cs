@@ -30,5 +30,11 @@ public class ChamadoRepository : IChamadoRepository
         return await _context.Chamados
             .FirstOrDefaultAsync(chamado => chamado.Id == id);
     }
-    
+    public async Task<IReadOnlyList<Chamado>> ListarAsync()
+    {
+        return await _context.Chamados
+            .AsNoTracking()
+            .ToListAsync();
+    }
+
 }

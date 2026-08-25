@@ -4,6 +4,7 @@ using ITFlow.Application.Interfaces.Repositories;
 using ITFlow.Infrastructure.Repositories;
 using ITFlow.Application.Features.Chamados.Commands.AbrirChamado;
 using ITFlow.Application.Features.Chamados.Queries.ObterChamadoPorId;
+using ITFlow.Application.Features.Chamados.Queries.ListarChamados;
 
 
 var builder = WebApplication.CreateBuilder(args);
@@ -16,6 +17,7 @@ builder.Services.AddDbContext<ITFlowDbContext>(options =>
         builder.Configuration.GetConnectionString("DefaultConnection")));
 builder.Services.AddScoped<IChamadoRepository, ChamadoRepository>();
 builder.Services.AddScoped<ObterChamadoPorIdQueryHandler>();
+builder.Services.AddScoped<ListarChamadosQueryHandler>();
 
 builder.Services.AddScoped<
     IHistoricoChamadoRepository,
