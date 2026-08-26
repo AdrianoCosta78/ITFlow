@@ -5,6 +5,9 @@
     <Project Path="backend/ITFlow.Domain/ITFlow.Domain.csproj" />
     <Project Path="backend/ITFlow.Infrastructure/ITFlow.Infrastructure.csproj" />
   </Folder>
+  <Folder Name="/frontend/">
+    <Project Path="frontend/ITFlow.Web/ITFlow.Web.csproj" />
+  </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/ITFlow.UnitTests/ITFlow.UnitTests.csproj" />
   </Folder>

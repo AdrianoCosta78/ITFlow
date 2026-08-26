@@ -47,7 +47,7 @@ namespace ITFlow.UnitTests.Applicaton.Chamados
 
             // Assert
             Assert.Equal(
-                StatusChamado.EmAtendimento,
+                StatusChamado.EmAnalise,
                 chamado.Status);
 
             Assert.Equal(

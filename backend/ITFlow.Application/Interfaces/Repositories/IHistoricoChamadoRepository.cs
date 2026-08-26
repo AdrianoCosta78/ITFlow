@@ -8,5 +8,7 @@ namespace ITFlow.Application.Interfaces.Repositories
     public interface IHistoricoChamadoRepository
     {
         Task AdicionarAsync(HistoricoChamado historico);
+
+        Task<IReadOnlyList<HistoricoChamado>> ListarPorChamadoIdAsync(Guid chamadoId);
     }
 }

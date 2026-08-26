@@ -1,0 +1,77 @@
+﻿@model List<ITFlow.Web.Models.ChamadoViewModel>
+
+@{
+    ViewData["Title"] = "Chamados";
+}
+
+<div class="container mt-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2>Chamados</h2>
+            <p class="text-muted">
+                Acompanhe os chamados registrados no ITFlow.
+            </p>
+        </div>
+
+        <a asp-controller="Chamados"
+           asp-action="Create"
+           class="btn btn-primary">
+            Novo Chamado
+        </a>
+    </div>
+
+    <table class="table table-striped table-hover">
+        <thead>
+            <tr>
+                <th>Título</th>
+                <th>Urgência</th>
+                <th>Impacto</th>
+                <th>Prioridade</th>
+                <th>Status</th>
+                <th>Ações</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            @foreach (var chamado in Model)
+            {
+                <tr>
+                    <td>@chamado.Titulo</td>
+                    <td>
+                        <span class="badge @chamado.UrgenciaClasse">
+                            @chamado.UrgenciaDescricao
+                        </span>
+                    </td>
+
+                    <td>
+                        <span class="badge @chamado.ImpactoClasse">
+                            @chamado.ImpactoDescricao
+                        </span>
+                    </td>
+                    <td>
+                        <span class="badge @chamado.PrioridadeClasse">
+                            @chamado.PrioridadeDescricao
+                        </span>
+                    </td>
+                    <td>
+                        <span class="badge @chamado.StatusClasse">
+                            @chamado.StatusDescricao
+                        </span>
+                    </td>
+                    <td>
+                        <a asp-controller="Chamados"
+                           asp-action="Details"
+                           asp-route-id="@chamado.Id"
+                           class="btn btn-sm btn-outline-primary">
+                            Detalhes
+                        </a>
+                    </td>
+                </tr>
+            }
+
+        </tbody>
+    </table>
+
+</div>

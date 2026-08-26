@@ -12,6 +12,7 @@ using ITFlow.Application.Features.Chamados.Commands.RetomarAtendimento;
 using ITFlow.Application.Features.Chamados.Commands.ResolverChamado;
 using ITFlow.Application.Features.Chamados.Commands.FecharChamado;
 using ITFlow.Application.Features.Chamados.Commands.CancelarChamado;
+using ITFlow.Application.Features.Chamados.Queries.ListarHistoricoChamado;
 
 
 var builder = WebApplication.CreateBuilder(args);
@@ -39,6 +40,7 @@ builder.Services.AddScoped<RetomarAtendimentoCommandHandler>();
 builder.Services.AddScoped<ResolverChamadoCommandHandler>();
 builder.Services.AddScoped<FecharChamadoCommandHandler>();
 builder.Services.AddScoped<CancelarChamadoCommandHandler>();
+builder.Services.AddScoped<ListarHistoricoChamadoQueryHandler>();
 
 
 var app = builder.Build();

@@ -8,6 +8,7 @@ using ITFlow.Application.Features.Chamados.Commands.ResolverChamado;
 using ITFlow.Application.Features.Chamados.Commands.RetomarAtendimento;
 using ITFlow.Application.Features.Chamados.Commands.RetornarAtendimento;
 using ITFlow.Application.Features.Chamados.Queries.ListarChamados;
+using ITFlow.Application.Features.Chamados.Queries.ListarHistoricoChamado;
 using ITFlow.Application.Features.Chamados.Queries.ObterChamadoPorId;
 using Microsoft.AspNetCore.Mvc;
 
@@ -27,6 +28,7 @@ public class ChamadosController : ControllerBase
     private readonly ResolverChamadoCommandHandler _resolverChamadoCommandHandler;    
     private readonly FecharChamadoCommandHandler _fecharChamadoCommandHandler;
     private readonly CancelarChamadoCommandHandler _cancelarChamadoCommandHandler;
+    private readonly ListarHistoricoChamadoQueryHandler _listarHistoricoChamadoQueryHandler;
 
 
     public ChamadosController(AbrirChamadoCommandHandler abrirChamadoCommandHandler,
@@ -38,7 +40,8 @@ public class ChamadosController : ControllerBase
         RetomarAtendimentoCommandHandler retomarAtendimentoCommandHandler,
         ResolverChamadoCommandHandler resolverChamadoCommandHandler,
         FecharChamadoCommandHandler fecharChamadoCommandHandler,
-        CancelarChamadoCommandHandler cancelarChamadoCommandHandler)
+        CancelarChamadoCommandHandler cancelarChamadoCommandHandler,
+        ListarHistoricoChamadoQueryHandler listarHistoricoChamadoQueryHandler)
     {
         _abrirChamadoCommandHandler = abrirChamadoCommandHandler;
         _obterChamadoPorIdQueryHandler = obterChamadoPorIdQueryHandler;
@@ -50,6 +53,7 @@ public class ChamadosController : ControllerBase
         _resolverChamadoCommandHandler = resolverChamadoCommandHandler;
         _fecharChamadoCommandHandler = fecharChamadoCommandHandler;
         _cancelarChamadoCommandHandler = cancelarChamadoCommandHandler;
+        _listarHistoricoChamadoQueryHandler = listarHistoricoChamadoQueryHandler;
     }
     [HttpPost]
     public async Task<IActionResult> AbrirChamado([FromBody] AbrirChamadoCommand command)
@@ -160,4 +164,18 @@ public class ChamadosController : ControllerBase
 
         return NoContent();
     }
+    [HttpGet("{id:guid}/historico")]
+    public async Task<IActionResult> ListarHistorico(Guid id)
+    {
+        var query = new ListarHistoricoChamadoQuery
+        {
+            ChamadoId = id
+        };
+
+        var historico =
+            await _listarHistoricoChamadoQueryHandler.HandleAsync(query);
+
+        return Ok(historico);
+    }
+
 }
