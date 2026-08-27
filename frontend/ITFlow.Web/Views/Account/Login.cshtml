@@ -1,0 +1,95 @@
+﻿@model ITFlow.Web.Models.Account.LoginViewModel
+
+@{
+    ViewData["Title"] = "Login";
+    Layout = "_AuthLayout";
+}
+
+<div class="login-page">
+
+    <div class="login-card">
+
+        <div class="login-header">
+            <div class="login-logo">
+                IT
+            </div>
+
+            <h1>ITFlow</h1>
+
+            <p>
+                Gestão de Chamados de TI
+            </p>
+        </div>
+
+        <form asp-controller="Account"
+              asp-action="Login"
+              method="post">
+
+            @Html.AntiForgeryToken()
+
+            <div asp-validation-summary="ModelOnly"
+                 class="text-danger mb-3">
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Email"
+                       class="form-label">
+                </label>
+
+                <input asp-for="Email"
+                       class="form-control form-control-lg"
+                       placeholder="seuemail@empresa.com" />
+
+                <span asp-validation-for="Email"
+                      class="text-danger">
+                </span>
+            </div>
+
+            <div class="mb-2">
+                <label asp-for="Senha"
+                       class="form-label">
+                </label>
+
+                <input asp-for="Senha"
+                       class="form-control form-control-lg"
+                       placeholder="Digite sua senha" />
+
+                <span asp-validation-for="Senha"
+                      class="text-danger">
+                </span>
+            </div>
+
+            <div class="text-end mb-4">
+                <a asp-controller="Account"
+                   asp-action="ForgotPassword"
+                   class="login-link">
+                    Esqueci minha senha
+                </a>
+            </div>
+
+            <div class="d-grid">
+                <button type="submit"
+                        class="btn btn-primary btn-lg">
+                    Entrar
+                </button>
+            </div>
+
+        </form>
+
+        <div class="login-register">
+            <span>Ainda não sou cadastrado.</span>
+
+            <a asp-controller="Account"
+               asp-action="Register"
+               class="login-link">
+                Criar uma conta
+            </a>
+        </div>
+
+    </div>
+
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

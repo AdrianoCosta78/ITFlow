@@ -1,6 +1,6 @@
-﻿using System.ComponentModel.DataAnnotations;       
+﻿using System.ComponentModel.DataAnnotations;
 
-namespace ITFlow.Web.Models;
+namespace ITFlow.Web.Models.Chamados;
 
 public class AbrirChamadoViewModel
 {

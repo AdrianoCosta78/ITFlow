@@ -1,0 +1,127 @@
+﻿@model ITFlow.Web.Models.Account.RegisterViewModel
+
+@{
+    ViewData["Title"] = "Cadastro";
+    Layout = "_AuthLayout";
+}
+
+<div class="login-page">
+
+    <div class="login-card">
+
+        <div class="login-header">
+            <div class="login-logo">
+                IT
+            </div>
+
+            <h1>Criar conta</h1>
+
+            <p>
+                Cadastre-se para acessar o ITFlow
+            </p>
+        </div>
+
+        <form asp-controller="Account"
+              asp-action="Register"
+              method="post">
+
+            @Html.AntiForgeryToken()
+
+            <div asp-validation-summary="ModelOnly"
+                 class="text-danger mb-3">
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Nome"
+                       class="form-label">
+                </label>
+
+                <input asp-for="Nome"
+                       class="form-control form-control-lg"
+                       placeholder="Informe seu nome" />
+
+                <span asp-validation-for="Nome"
+                      class="text-danger">
+                </span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Email"
+                       class="form-label">
+                </label>
+
+                <input asp-for="Email"
+                       class="form-control form-control-lg"
+                       placeholder="seuemail@empresa.com" />
+
+                <span asp-validation-for="Email"
+                      class="text-danger">
+                </span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Senha"
+                       class="form-label">
+                </label>
+
+                <input asp-for="Senha"
+                       class="form-control form-control-lg"
+                       placeholder="Digite sua senha" />
+
+                <span asp-validation-for="Senha"
+                      class="text-danger">
+                </span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="ConfirmarSenha"
+                       class="form-label">
+                </label>
+
+                <input asp-for="ConfirmarSenha"
+                       class="form-control form-control-lg"
+                       placeholder="Confirme sua senha" />
+
+                <span asp-validation-for="ConfirmarSenha"
+                      class="text-danger">
+                </span>
+            </div>
+
+            <div class="password-rules mb-4">
+                <strong>A senha deve possuir:</strong>
+
+                <ul class="mb-0 mt-2">
+                    <li>No mínimo 8 caracteres</li>
+                    <li>Uma letra maiúscula</li>
+                    <li>Uma letra minúscula</li>
+                    <li>Um número</li>
+                    <li>Um caractere especial</li>
+                </ul>
+            </div>
+
+            <div class="d-grid">
+                <button type="submit"
+                        class="btn btn-primary btn-lg">
+                    Criar minha conta
+                </button>
+            </div>
+
+        </form>
+
+        <div class="login-register">
+            <span>Já tenho cadastro.</span>
+
+            <a asp-controller="Account"
+               asp-action="Login"
+               class="login-link">
+                Entrar
+            </a>
+        </div>
+
+    </div>
+
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

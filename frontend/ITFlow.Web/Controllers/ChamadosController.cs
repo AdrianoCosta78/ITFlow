@@ -1,6 +1,8 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using ITFlow.Web.Models;
 using System.Net.Http.Json;
+using ITFlow.Web.Models.Chamados;
+using ITFlow.Web.Models.Chamados.Acoes;
 
 namespace ITFlow.Web.Controllers;
 
@@ -291,6 +293,18 @@ public class ChamadosController : Controller
         return RedirectToAction(
             nameof(Details),
             new { id });
+    }
+
+    [HttpGet]
+    public IActionResult MeusChamados()
+    {
+        return View();
+    }
+
+    [HttpGet]
+    public IActionResult MeusAtendimentos()
+    {
+        return View();
     }
 
 }

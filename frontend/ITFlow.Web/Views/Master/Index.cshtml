@@ -1,0 +1,290 @@
+﻿@{
+    ViewData["Title"] = "Área Master";
+}
+
+<div class="page-header">
+
+    <div>
+        <h1>Área Master</h1>
+
+        <p>
+            Ferramentas técnicas e recursos avançados do ITFlow.
+        </p>
+    </div>
+
+    <span class="badge bg-dark px-3 py-2">
+        Acesso restrito
+    </span>
+
+</div>
+
+
+<div class="master-alert">
+
+    <div class="master-alert-icon">
+        ⚠
+    </div>
+
+    <div>
+        <strong>Área técnica</strong>
+
+        <p>
+            As funcionalidades desta seção podem afetar o funcionamento
+            geral do sistema e devem ser utilizadas somente por usuários Master.
+        </p>
+    </div>
+
+</div>
+
+
+<div class="master-grid">
+
+    <div class="master-card">
+
+        <div class="master-card-icon">
+            📋
+        </div>
+
+        <div>
+            <h2>Logs da aplicação</h2>
+
+            <p>
+                Consulte erros, exceções e eventos importantes registrados pelo ITFlow.
+            </p>
+        </div>
+
+        <button type="button"
+                class="btn btn-outline-primary">
+            Visualizar logs
+        </button>
+
+    </div>
+
+
+    <div class="master-card">
+
+        <div class="master-card-icon">
+            ⚙️
+        </div>
+
+        <div>
+            <h2>Jobs e Workers</h2>
+
+            <p>
+                Acompanhe o processamento de tarefas executadas em segundo plano.
+            </p>
+        </div>
+
+        <button type="button"
+                class="btn btn-outline-primary">
+            Ver processamento
+        </button>
+
+    </div>
+
+
+    <div class="master-card">
+
+        <div class="master-card-icon">
+            📨
+        </div>
+
+        <div>
+            <h2>Mensageria</h2>
+
+            <p>
+                Acompanhe filas, mensagens processadas e possíveis falhas de integração.
+            </p>
+        </div>
+
+        <button type="button"
+                class="btn btn-outline-primary">
+            Ver mensageria
+        </button>
+
+    </div>
+
+
+    <div class="master-card">
+
+        <div class="master-card-icon">
+            ⚡
+        </div>
+
+        <div>
+            <h2>Cache</h2>
+
+            <p>
+                Consulte informações relacionadas ao cache utilizado pelo sistema.
+            </p>
+        </div>
+
+        <button type="button"
+                class="btn btn-outline-primary">
+            Ver cache
+        </button>
+
+    </div>
+
+
+    <div class="master-card">
+
+        <div class="master-card-icon">
+            🗄️
+        </div>
+
+        <div>
+            <h2>Banco de dados</h2>
+
+            <p>
+                Visualize informações técnicas relacionadas à persistência da aplicação.
+            </p>
+        </div>
+
+        <button type="button"
+                class="btn btn-outline-primary">
+            Ver diagnóstico
+        </button>
+
+    </div>
+
+
+    <div class="master-card">
+
+        <div class="master-card-icon">
+            ❤️
+        </div>
+
+        <div>
+            <h2>Saúde da aplicação</h2>
+
+            <p>
+                Verifique o estado dos principais serviços utilizados pelo ITFlow.
+            </p>
+        </div>
+
+        <button type="button"
+                class="btn btn-outline-primary">
+            Ver saúde
+        </button>
+
+    </div>
+
+</div>
+
+
+<div class="content-card mt-4">
+
+    <div class="master-status-header">
+
+        <div>
+            <h2>Status dos serviços</h2>
+
+            <p>
+                Visão simulada da infraestrutura do ITFlow.
+            </p>
+        </div>
+
+    </div>
+
+    <div class="table-responsive">
+
+        <table class="table align-middle mb-0">
+
+            <thead>
+                <tr>
+                    <th>Serviço</th>
+                    <th>Status</th>
+                    <th>Descrição</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                <tr>
+                    <td>
+                        <strong>API</strong>
+                    </td>
+
+                    <td>
+                        <span class="badge bg-success">
+                            Online
+                        </span>
+                    </td>
+
+                    <td>
+                        API respondendo normalmente.
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>
+                        <strong>SQL Server</strong>
+                    </td>
+
+                    <td>
+                        <span class="badge bg-success">
+                            Online
+                        </span>
+                    </td>
+
+                    <td>
+                        Conexão com banco disponível.
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>
+                        <strong>Redis</strong>
+                    </td>
+
+                    <td>
+                        <span class="badge bg-success">
+                            Online
+                        </span>
+                    </td>
+
+                    <td>
+                        Cache disponível.
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>
+                        <strong>RabbitMQ</strong>
+                    </td>
+
+                    <td>
+                        <span class="badge bg-success">
+                            Online
+                        </span>
+                    </td>
+
+                    <td>
+                        Serviço de mensageria disponível.
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>
+                        <strong>Worker</strong>
+                    </td>
+
+                    <td>
+                        <span class="badge bg-warning text-dark">
+                            Atenção
+                        </span>
+                    </td>
+
+                    <td>
+                        Último processamento realizado há 8 minutos.
+                    </td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>

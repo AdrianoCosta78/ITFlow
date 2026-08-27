@@ -1,6 +1,6 @@
-﻿namespace ITFlow.Web.Models
+﻿namespace ITFlow.Web.Models.Chamados.Acoes
 {
-    public class AssumirChamadoViewModel
+    public class RetomarAtendimentoViewModel
     {
         public Guid ChamadoId { get; set; }
 

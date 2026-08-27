@@ -1,0 +1,93 @@
+﻿/* ========================================
+   ITFLOW - ÁREA MASTER
+======================================== */
+
+.master-alert {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    margin-bottom: 24px;
+    padding: 18px 20px;
+    background: #fff8e1;
+    border: 1px solid #ffe69c;
+    border-radius: 12px;
+}
+
+.master-alert-icon {
+    font-size: 26px;
+}
+
+.master-alert strong {
+    color: #664d03;
+}
+
+.master-alert p {
+    margin: 4px 0 0;
+    color: #856404;
+}
+
+.master-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.master-card {
+    display: flex;
+    flex-direction: column;
+    min-height: 245px;
+    padding: 22px;
+    background: #ffffff;
+    border: 1px solid #e9ecef;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
+}
+
+.master-card-icon {
+    margin-bottom: 14px;
+    font-size: 32px;
+}
+
+.master-card h2 {
+    margin-bottom: 8px;
+    font-size: 19px;
+    font-weight: 700;
+}
+
+.master-card p {
+    color: #6c757d;
+}
+
+.master-card button {
+    margin-top: auto;
+    align-self: flex-start;
+}
+
+.master-status-header {
+    margin-bottom: 20px;
+}
+
+    .master-status-header h2 {
+        margin: 0 0 4px;
+        font-size: 20px;
+        font-weight: 700;
+    }
+
+    .master-status-header p {
+        margin: 0;
+        color: #6c757d;
+    }
+
+@media (max-width: 1100px) {
+
+    .master-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 700px) {
+
+    .master-grid {
+        grid-template-columns: 1fr;
+    }
+}

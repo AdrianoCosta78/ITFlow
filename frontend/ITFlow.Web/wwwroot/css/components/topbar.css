@@ -1,0 +1,30 @@
+﻿.topbar {
+	height: 72px;
+	background: #212529;
+	color: #ffffff;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 0 28px;
+}
+
+.topbar-brand {
+	font-size: 22px;
+	font-weight: 700;
+}
+
+.topbar-user {
+	display: flex;
+	align-items: center;
+	gap: 14px;
+}
+
+.topbar-profile-link {
+	color: #adb5bd;
+	font-size: 12px;
+	text-decoration: none;
+}
+
+	.topbar-profile-link:hover {
+		color: #ffffff;
+	}

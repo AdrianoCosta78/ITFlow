@@ -1,0 +1,159 @@
+﻿@{
+    ViewData["Title"] = "Relatórios";
+}
+
+<div class="page-header">
+    <div>
+        <h1>Relatórios</h1>
+        <p>
+            Analise os atendimentos e indicadores do ITFlow.
+        </p>
+    </div>
+
+    <button type="button"
+            class="btn btn-outline-success">
+        Exportar Excel
+    </button>
+</div>
+
+<div class="content-card mb-4">
+
+    <div class="report-filter-header">
+        <h2>Filtros</h2>
+
+        <button type="button"
+                class="btn btn-primary">
+            Aplicar filtros
+        </button>
+    </div>
+
+    <div class="row g-3">
+
+        <div class="col-md-3">
+            <label class="form-label">Data inicial</label>
+            <input type="date"
+                   class="form-control" />
+        </div>
+
+        <div class="col-md-3">
+            <label class="form-label">Data final</label>
+            <input type="date"
+                   class="form-control" />
+        </div>
+
+        <div class="col-md-3">
+            <label class="form-label">Equipe</label>
+
+            <select class="form-select">
+                <option selected>Todas</option>
+                <option>Infraestrutura</option>
+                <option>Desenvolvimento</option>
+            </select>
+        </div>
+
+        <div class="col-md-3">
+            <label class="form-label">Status</label>
+
+            <select class="form-select">
+                <option selected>Todos</option>
+                <option>Aberto</option>
+                <option>Em atendimento</option>
+                <option>Aguardando usuário</option>
+                <option>Resolvido</option>
+                <option>Cancelado</option>
+            </select>
+        </div>
+
+    </div>
+
+</div>
+
+<div class="report-cards">
+
+    <div class="report-card">
+        <span>Total de chamados</span>
+        <strong>147</strong>
+        <small>No período selecionado</small>
+    </div>
+
+    <div class="report-card">
+        <span>Resolvidos</span>
+        <strong>86</strong>
+        <small>58,5% dos chamados</small>
+    </div>
+
+    <div class="report-card">
+        <span>Tempo médio</span>
+        <strong>1h42</strong>
+        <small>Tempo médio de atendimento</small>
+    </div>
+
+    <div class="report-card">
+        <span>SLA</span>
+        <strong>94%</strong>
+        <small>Atendimentos dentro do prazo</small>
+    </div>
+
+</div>
+
+<div class="report-grid">
+
+    <div class="content-card">
+
+        <div class="report-section-title">
+            <h2>Chamados por período</h2>
+            <p>Evolução dos chamados no período selecionado.</p>
+        </div>
+
+        <div class="report-chart-placeholder">
+            <div class="fs-1">📈</div>
+            <strong>Gráfico por período</strong>
+            <span>
+                Será conectado aos dados reais posteriormente.
+            </span>
+        </div>
+
+    </div>
+
+    <div class="content-card">
+
+        <div class="report-section-title">
+            <h2>Chamados por equipe</h2>
+            <p>Distribuição dos atendimentos.</p>
+        </div>
+
+        <div class="report-team">
+
+            <div>
+                <span>Infraestrutura</span>
+                <strong>79</strong>
+            </div>
+
+            <div class="progress">
+                <div class="progress-bar"
+                     style="width: 54%">
+                    54%
+                </div>
+            </div>
+
+        </div>
+
+        <div class="report-team">
+
+            <div>
+                <span>Desenvolvimento</span>
+                <strong>68</strong>
+            </div>
+
+            <div class="progress">
+                <div class="progress-bar"
+                     style="width: 46%">
+                    46%
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

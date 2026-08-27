@@ -1,0 +1,155 @@
+﻿@using System.Text.Json
+@using ITFlow.Web.Models.Account
+
+@{
+    ViewData["Title"] = "Meu Perfil";
+    Layout = "_Layout";
+
+    UsuarioLogadoViewModel? usuarioLogado = null;
+
+    var usuarioJson = Context.Session.GetString("UsuarioLogado");
+
+    if (!string.IsNullOrEmpty(usuarioJson))
+    {
+        usuarioLogado =
+            JsonSerializer.Deserialize<UsuarioLogadoViewModel>(usuarioJson);
+    }
+}
+
+@if (usuarioLogado != null)
+{
+    <div class="page-header">
+        <div>
+            <h1>Meu Perfil</h1>
+            <p>
+                Consulte e gerencie as informações da sua conta.
+            </p>
+        </div>
+    </div>
+
+    <div class="profile-grid">
+
+        <div class="content-card profile-summary">
+
+            <div class="profile-avatar">
+                @usuarioLogado.Nome.Substring(0, 1).ToUpper()
+            </div>
+
+            <h2>@usuarioLogado.Nome</h2>
+
+            <span class="badge bg-primary">
+                @usuarioLogado.Perfil
+            </span>
+
+            <p>
+                Usuário ativo no ITFlow
+            </p>
+
+        </div>
+
+
+        <div class="content-card">
+
+            <div class="profile-section-header">
+                <h2>Informações pessoais</h2>
+
+                <p>
+                    Dados utilizados para identificação no ITFlow.
+                </p>
+            </div>
+
+            <div class="row g-4">
+
+                <div class="col-md-6">
+
+                    <label class="form-label">
+                        Nome
+                    </label>
+
+                    <input type="text"
+                           class="form-control"
+                           value="@usuarioLogado.Nome" />
+
+                </div>
+
+
+                <div class="col-md-6">
+
+                    <label class="form-label">
+                        E-mail
+                    </label>
+
+                    <input type="email"
+                           class="form-control"
+                           value="@usuarioLogado.Email"
+                           readonly />
+
+                    <div class="form-text">
+                        O e-mail é utilizado para acessar o ITFlow.
+                    </div>
+
+                </div>
+
+
+                <div class="col-md-6">
+
+                    <label class="form-label">
+                        Perfil de acesso
+                    </label>
+
+                    <input type="text"
+                           class="form-control"
+                           value="@usuarioLogado.Perfil"
+                           readonly />
+
+                    <div class="form-text">
+                        O perfil de acesso é definido pela administração.
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="profile-actions">
+
+                <button type="button"
+                        class="btn btn-primary">
+                    Salvar alterações
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="content-card mt-4">
+
+        <div class="profile-section-header">
+            <h2>Segurança</h2>
+
+            <p>
+                Gerencie a segurança da sua conta.
+            </p>
+        </div>
+
+        <div class="profile-security-option">
+
+            <div>
+                <strong>Senha</strong>
+
+                <span>
+                    Recomendamos utilizar uma senha forte e exclusiva.
+                </span>
+            </div>
+
+            <button type="button"
+                    class="btn btn-outline-primary">
+                Alterar senha
+            </button>
+
+        </div>
+
+    </div>
+}

@@ -1,0 +1,123 @@
+﻿@{
+    ViewData["Title"] = "Meus Chamados";
+}
+
+<div class="page-header">
+    <div>
+        <h1>Meus Chamados</h1>
+        <p>
+            Acompanhe todas as solicitações abertas por você.
+        </p>
+    </div>
+
+    <a asp-controller="Chamados"
+       asp-action="Create"
+       class="btn btn-primary">
+        + Novo Chamado
+    </a>
+</div>
+
+<div class="content-card">
+
+    <div class="table-responsive">
+
+        <table class="table align-middle mb-0">
+
+            <thead>
+                <tr>
+                    <th>Chamado</th>
+                    <th>Assunto</th>
+                    <th>Prioridade</th>
+                    <th>Status</th>
+                    <th>Data</th>
+                    <th></th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                <tr>
+                    <td>#1024</td>
+                    <td>Problema no teclado</td>
+
+                    <td>
+                        <span class="badge bg-warning text-dark">
+                            Média
+                        </span>
+                    </td>
+
+                    <td>
+                        <span class="badge bg-info text-dark">
+                            Em atendimento
+                        </span>
+                    </td>
+
+                    <td>27/08/2026</td>
+
+                    <td class="text-end">
+                        <a href="#"
+                           class="btn btn-sm btn-outline-primary">
+                            Detalhes
+                        </a>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>#1018</td>
+                    <td>Acesso ao sistema</td>
+
+                    <td>
+                        <span class="badge bg-danger">
+                            Alta
+                        </span>
+                    </td>
+
+                    <td>
+                        <span class="badge bg-warning text-dark">
+                            Aguardando usuário
+                        </span>
+                    </td>
+
+                    <td>26/08/2026</td>
+
+                    <td class="text-end">
+                        <a href="#"
+                           class="btn btn-sm btn-outline-primary">
+                            Detalhes
+                        </a>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>#1005</td>
+                    <td>Problema na impressora</td>
+
+                    <td>
+                        <span class="badge bg-success">
+                            Baixa
+                        </span>
+                    </td>
+
+                    <td>
+                        <span class="badge bg-success">
+                            Resolvido
+                        </span>
+                    </td>
+
+                    <td>24/08/2026</td>
+
+                    <td class="text-end">
+                        <a href="#"
+                           class="btn btn-sm btn-outline-primary">
+                            Detalhes
+                        </a>
+                    </td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>

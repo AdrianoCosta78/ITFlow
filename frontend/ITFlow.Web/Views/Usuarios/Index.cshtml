@@ -1,0 +1,165 @@
+﻿@{
+    ViewData["Title"] = "Usuários";
+}
+
+<div class="page-header">
+    <div>
+        <h1>Usuários</h1>
+        <p>
+            Gerencie os usuários e os perfis de acesso ao ITFlow.
+        </p>
+    </div>
+
+    <a href="#"
+       class="btn btn-primary">
+        + Novo Usuário
+    </a>
+</div>
+
+<div class="content-card">
+
+    <div class="table-responsive">
+
+        <table class="table align-middle mb-0">
+
+            <thead>
+                <tr>
+                    <th>Nome</th>
+                    <th>E-mail</th>
+                    <th>Perfil</th>
+                    <th>Status</th>
+                    <th></th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                <tr>
+                    <td>
+                        <strong>João Usuário</strong>
+                    </td>
+
+                    <td>
+                        usuario@itflow.com
+                    </td>
+
+                    <td>
+                        <span class="badge bg-secondary">
+                            Usuário
+                        </span>
+                    </td>
+
+                    <td>
+                        <span class="badge bg-success">
+                            Ativo
+                        </span>
+                    </td>
+
+                    <td class="text-end">
+                        <a asp-controller="Usuarios"
+                           asp-action="Editar"
+                           asp-route-id="1"
+                           class="btn btn-sm btn-outline-primary">
+                            Editar
+                        </a>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>
+                        <strong>Carlos Técnico</strong>
+                    </td>
+
+                    <td>
+                        tecnico@itflow.com
+                    </td>
+
+                    <td>
+                        <span class="badge bg-info text-dark">
+                            Técnico
+                        </span>
+                    </td>
+
+                    <td>
+                        <span class="badge bg-success">
+                            Ativo
+                        </span>
+                    </td>
+
+                    <td class="text-end">
+                        <a asp-controller="Usuarios"
+                           asp-action="Editar"
+                           asp-route-id="2"
+                           class="btn btn-sm btn-outline-primary">
+                            Editar
+                        </a>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>
+                        <strong>Ana Administradora</strong>
+                    </td>
+
+                    <td>
+                        admin@itflow.com
+                    </td>
+
+                    <td>
+                        <span class="badge bg-primary">
+                            Administrador
+                        </span>
+                    </td>
+
+                    <td>
+                        <span class="badge bg-success">
+                            Ativo
+                        </span>
+                    </td>
+
+                    <td class="text-end">
+                        <a asp-controller="Usuarios"
+                           asp-action="Editar"
+                           asp-route-id="3"
+                           class="btn btn-sm btn-outline-primary">
+                            Editar
+                        </a>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>
+                        <strong>Master ITFlow</strong>
+                    </td>
+
+                    <td>
+                        master@itflow.com
+                    </td>
+
+                    <td>
+                        <span class="badge bg-dark">
+                            Master
+                        </span>
+                    </td>
+
+                    <td>
+                        <span class="badge bg-success">
+                            Ativo
+                        </span>
+                    </td>
+
+                    <td class="text-end">
+                        <a href="#"
+                           class="btn btn-sm btn-outline-primary">
+                            Editar
+                        </a>
+                    </td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>

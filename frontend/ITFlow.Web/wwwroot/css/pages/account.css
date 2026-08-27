@@ -1,0 +1,87 @@
+﻿/* ========================================
+   ITFLOW - ACCOUNT / AUTENTICAÇÃO
+======================================== */
+
+.login-page {
+	min-height: calc(100vh - 120px);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 40px 20px;
+	background: #f5f7fb;
+}
+
+.login-card {
+	width: 100%;
+	max-width: 440px;
+	background: #ffffff;
+	border-radius: 16px;
+	padding: 40px;
+	box-shadow: 0 10px 35px rgba(0, 0, 0, 0.08);
+}
+
+.login-header {
+	text-align: center;
+	margin-bottom: 32px;
+}
+
+.login-logo {
+	width: 64px;
+	height: 64px;
+	margin: 0 auto 16px;
+	border-radius: 16px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	background: #0d6efd;
+	color: #ffffff;
+	font-size: 24px;
+	font-weight: 700;
+}
+
+.login-header h1 {
+	margin: 0;
+	font-size: 30px;
+	font-weight: 700;
+	color: #212529;
+}
+
+.login-header p {
+	margin-top: 6px;
+	color: #6c757d;
+}
+
+.login-link {
+	color: #0d6efd;
+	text-decoration: none;
+	font-weight: 500;
+}
+
+	.login-link:hover {
+		text-decoration: underline;
+	}
+
+.login-register {
+	margin-top: 28px;
+	padding-top: 24px;
+	border-top: 1px solid #e9ecef;
+	text-align: center;
+	color: #6c757d;
+}
+
+	.login-register a {
+		margin-left: 4px;
+	}
+
+.password-rules {
+	background: #f8f9fa;
+	border: 1px solid #e9ecef;
+	border-radius: 10px;
+	padding: 16px;
+	color: #6c757d;
+	font-size: 14px;
+}
+
+	.password-rules strong {
+		color: #495057;
+	}

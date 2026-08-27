@@ -1,58 +1,301 @@
-﻿<!DOCTYPE html>
-<html lang="en">
+﻿@using System.Text.Json
+@using ITFlow.Web.Models.Account
+
+@{
+    UsuarioLogadoViewModel? usuarioLogado = null;
+
+    var usuarioJson = Context.Session.GetString("UsuarioLogado");
+
+    if (!string.IsNullOrEmpty(usuarioJson))
+    {
+        usuarioLogado =
+            JsonSerializer.Deserialize<UsuarioLogadoViewModel>(usuarioJson);
+    }
+}
+
+<!DOCTYPE html>
+<html lang="pt-br">
+
 <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>@ViewData["Title"] - ITFlow.Web</title>
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0" />
+
+    <title>
+        @ViewData["Title"] - ITFlow
+    </title>
+
     <script type="importmap"></script>
-    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
-    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
-    <link rel="stylesheet" href="~/ITFlow.Web.styles.css" asp-append-version="true" />
+
+    <link rel="stylesheet"
+          href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+
+    <link rel="stylesheet"
+          href="~/css/site.css"
+          asp-append-version="true" />
+
+    <link rel="stylesheet"
+          href="~/css/layouts/app-layout.css"
+          asp-append-version="true" />
+
+    <link rel="stylesheet"
+          href="~/css/components/topbar.css"
+          asp-append-version="true" />
+
+    <link rel="stylesheet"
+          href="~/css/components/sidebar.css"
+          asp-append-version="true" />
+
+    <link rel="stylesheet"
+          href="~/css/components/user-avatar.css"
+          asp-append-version="true" />
+
+    <link rel="stylesheet"
+          href="~/css/pages/dashboard.css"
+          asp-append-version="true" />
+
+    <link rel="stylesheet"
+          href="~/css/pages/chamados.css"
+          asp-append-version="true" />
+
+    <link rel="stylesheet"
+          href="~/ITFlow.Web.styles.css"
+          asp-append-version="true" />
+
+    <link rel="stylesheet"
+          href="~/css/pages/sla.css"
+          asp-append-version="true" />
+
+    <link rel="stylesheet"
+          href="~/css/pages/relatorios.css"
+          asp-append-version="true" />
+
+    <link rel="stylesheet"
+          href="~/css/pages/configuracoes.css"
+          asp-append-version="true" />
+
+    <link rel="stylesheet"
+          href="~/css/pages/master.css"
+          asp-append-version="true" />
+
+    <link rel="stylesheet"
+          href="~/css/pages/perfil.css"
+          asp-append-version="true" />
 </head>
+
 <body>
-    <header>
-        <nav class="navbar navbar-expand-sm navbar-dark bg-dark border-bottom box-shadow mb-3">
-            <div class="container-fluid">
-                <a class="navbar-brand" asp-controller="Home" asp-action="Index">
-                    ITFlow
-                </a>
 
-                <div class="navbar-nav">
-                    <a class="nav-link text-light"
-                       asp-controller="Home"
-                       asp-action="Index">
-                        Início
-                    </a>
+    <div class="app-shell">
 
-                    <a class="nav-link text-light"
-                       asp-controller="Chamados"
-                       asp-action="Index">
-                        Chamados
-                    </a>
+        <!-- ========================================
+             TOPBAR
+        ========================================= -->
 
-                    <a class="nav-link text-light"
-                       asp-controller="Chamados"
-                       asp-action="Create">
-                        Novo Chamado
-                    </a>
-                </div>
+        <header class="topbar">
+
+            <div class="topbar-brand">
+                ITFlow
             </div>
-        </nav>
-    </header>
-    <div class="container">
-        <main role="main" class="pb-3">
-            @RenderBody()
-        </main>
+
+            @if (usuarioLogado != null)
+            {
+                <div class="topbar-user">
+
+                    <div class="text-end">
+
+                        <a asp-controller="Account"
+                           asp-action="MeuPerfil"
+                           class="topbar-profile-link">
+                            Meu perfil
+                        </a>
+
+                        <div class="fw-semibold">
+                            @usuarioLogado.Nome
+                        </div>
+
+                        <small class="text-white-50">
+                            @usuarioLogado.Perfil
+                        </small>
+
+                    </div>
+
+                    <div class="user-avatar">
+                        @(usuarioLogado.Nome.Substring(0, 1).ToUpper())
+                    </div>
+
+                </div>
+            }
+
+        </header>
+
+
+        <!-- ========================================
+             CORPO DA APLICAÇÃO
+        ========================================= -->
+
+        <div class="app-body">
+
+            <!-- ========================================
+                 SIDEBAR
+            ========================================= -->
+
+            <aside class="sidebar">
+
+                @if (usuarioLogado != null)
+                {
+                    if (usuarioLogado.Perfil == "Usuario")
+                    {
+                        <a asp-controller="Home"
+                           asp-action="Index">
+                            Início
+                        </a>
+
+                        <a asp-controller="Chamados"
+                           asp-action="Create">
+                            Novo Chamado
+                        </a>
+
+                        <a asp-controller="Chamados"
+                           asp-action="MeusChamados">
+                            Meus Chamados
+                        </a>
+                    }
+                    else if (usuarioLogado.Perfil == "Tecnico")
+                    {
+                        <a asp-controller="Home"
+                           asp-action="Index">
+                            Dashboard
+                        </a>
+
+                        <a asp-controller="Chamados"
+                           asp-action="Index">
+                            Fila de Chamados
+                        </a>
+
+                        <a asp-controller="Chamados"
+                           asp-action="MeusAtendimentos">
+                            Meus Atendimentos
+                        </a>
+                    }
+                    else if (usuarioLogado.Perfil == "Administrador")
+                    {
+                        <a asp-controller="Home"
+                           asp-action="Dashboard">
+                            Dashboard
+                        </a>
+
+                        <a asp-controller="Chamados"
+                           asp-action="Index">
+                            Chamados
+                        </a>
+
+                        <a asp-controller="Equipes"
+                           asp-action="Index">
+                            Equipes
+                        </a>
+
+                        <a asp-controller="Usuarios"
+                           asp-action="Index">
+                            Usuários
+                        </a>
+
+                        <a asp-controller="Sla"
+                           asp-action="Index">
+                            SLA
+                        </a>
+
+                        <a asp-controller="Relatorios"
+                           asp-action="Index">
+                            Relatórios
+                        </a>
+
+                        <a asp-controller="Configuracoes"
+                           asp-action="Index">
+                            Configurações
+                        </a>
+                    }
+                    else if (usuarioLogado.Perfil == "Master")
+                    {
+                        <a asp-controller="Home"
+                           asp-action="Dashboard">
+                            Dashboard
+                        </a>
+
+                        <a asp-controller="Chamados"
+                           asp-action="Index">
+                            Chamados
+                        </a>
+
+                        <a asp-controller="Equipes"
+                           asp-action="Index">
+                            Equipes
+                        </a>
+
+                        <a asp-controller="Usuarios"
+                           asp-action="Index">
+                            Usuários
+                        </a>
+
+                        <a asp-controller="Sla"
+                           asp-action="Index">
+                            SLA
+                        </a>
+
+                        <a asp-controller="Relatorios"
+                           asp-action="Index">
+                            Relatórios
+                        </a>
+
+                        <a asp-controller="Configuracoes"
+                           asp-action="Index">
+                            Configurações
+                        </a>
+
+                        <hr />
+
+                        <a asp-controller="Master"
+                           asp-action="Index"
+                           class="master-link">
+                            Área Master
+                        </a>
+                    }
+                }
+
+            </aside>
+
+
+            <!-- ========================================
+                 CONTEÚDO PRINCIPAL
+            ========================================= -->
+
+            <main class="main-content">
+
+                @RenderBody()
+
+            </main>
+
+        </div>
+
     </div>
 
-    <footer class="border-top footer text-muted">
-        <div class="container">
-            &copy; 2026 - ITFlow.Web - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
-        </div>
-    </footer>
+
+    <!-- ========================================
+         SCRIPTS
+    ========================================= -->
+
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
+
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="~/js/site.js" asp-append-version="true"></script>
-    @await RenderSectionAsync("Scripts", required: false)
+
+    <script src="~/js/site.js"
+            asp-append-version="true">
+    </script>
+
+    @await RenderSectionAsync(
+        "Scripts",
+        required: false)
+
 </body>
+
 </html>

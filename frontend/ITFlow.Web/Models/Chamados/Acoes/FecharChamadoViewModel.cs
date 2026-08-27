@@ -1,4 +1,4 @@
-﻿namespace ITFlow.Web.Models
+﻿namespace ITFlow.Web.Models.Chamados.Acoes
 {
     public class FecharChamadoViewModel
     {

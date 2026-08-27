@@ -1,0 +1,261 @@
+﻿@{
+    ViewData["Title"] = "Configurações";
+}
+
+<div class="page-header">
+    <div>
+        <h1>Configurações</h1>
+        <p>
+            Gerencie os parâmetros gerais de funcionamento do ITFlow.
+        </p>
+    </div>
+</div>
+
+<div class="settings-layout">
+
+    <div class="settings-nav">
+
+        <button type="button"
+                class="settings-nav-item active"
+                data-settings-target="geral">
+            Geral
+        </button>
+
+        <button type="button"
+                class="settings-nav-item"
+                data-settings-target="chamados">
+            Chamados
+        </button>
+
+        <button type="button"
+                class="settings-nav-item"
+                data-settings-target="notificacoes">
+            Notificações
+        </button>
+
+    </div>
+
+
+    <div class="content-card">
+
+        <!-- GERAL -->
+
+        <section class="settings-section active"
+                 data-settings-section="geral">
+
+            <div class="settings-section-header">
+                <h2>Configurações gerais</h2>
+
+                <p>
+                    Informações básicas utilizadas pelo ITFlow.
+                </p>
+            </div>
+
+            <div class="mb-4">
+
+                <label class="form-label">
+                    Nome do sistema
+                </label>
+
+                <input type="text"
+                       class="form-control"
+                       value="ITFlow" />
+
+            </div>
+
+            <div class="mb-4">
+
+                <label class="form-label">
+                    E-mail de suporte
+                </label>
+
+                <input type="email"
+                       class="form-control"
+                       value="suporte@itflow.com" />
+
+                <div class="form-text">
+                    Utilizado nas comunicações enviadas aos usuários.
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- CHAMADOS -->
+
+        <section class="settings-section"
+                 data-settings-section="chamados">
+
+            <div class="settings-section-header">
+                <h2>Configurações de chamados</h2>
+
+                <p>
+                    Defina regras gerais para abertura e gerenciamento dos chamados.
+                </p>
+            </div>
+
+            <div class="settings-option">
+
+                <div>
+                    <strong>Permitir cancelamento</strong>
+
+                    <span>
+                        Permite que chamados ainda abertos sejam cancelados.
+                    </span>
+                </div>
+
+                <div class="form-check form-switch">
+
+                    <input class="form-check-input"
+                           type="checkbox"
+                           checked />
+
+                </div>
+
+            </div>
+
+
+            <div class="settings-option">
+
+                <div>
+                    <strong>Exigir motivo do cancelamento</strong>
+
+                    <span>
+                        Obriga o preenchimento do motivo antes do cancelamento.
+                    </span>
+                </div>
+
+                <div class="form-check form-switch">
+
+                    <input class="form-check-input"
+                           type="checkbox"
+                           checked />
+
+                </div>
+
+            </div>
+
+
+            <div class="settings-option">
+
+                <div>
+                    <strong>Numeração automática</strong>
+
+                    <span>
+                        Gera automaticamente o número dos novos chamados.
+                    </span>
+                </div>
+
+                <div class="form-check form-switch">
+
+                    <input class="form-check-input"
+                           type="checkbox"
+                           checked />
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- NOTIFICAÇÕES -->
+
+        <section class="settings-section"
+                 data-settings-section="notificacoes">
+
+            <div class="settings-section-header">
+                <h2>Notificações</h2>
+
+                <p>
+                    Defina quais eventos poderão gerar notificações por e-mail.
+                </p>
+            </div>
+
+
+            <div class="settings-option">
+
+                <div>
+                    <strong>Novo chamado</strong>
+
+                    <span>
+                        Notificar a equipe quando um novo chamado for aberto.
+                    </span>
+                </div>
+
+                <div class="form-check form-switch">
+
+                    <input class="form-check-input"
+                           type="checkbox"
+                           checked />
+
+                </div>
+
+            </div>
+
+
+            <div class="settings-option">
+
+                <div>
+                    <strong>Chamado assumido</strong>
+
+                    <span>
+                        Notificar o solicitante quando um técnico assumir o chamado.
+                    </span>
+                </div>
+
+                <div class="form-check form-switch">
+
+                    <input class="form-check-input"
+                           type="checkbox"
+                           checked />
+
+                </div>
+
+            </div>
+
+
+            <div class="settings-option">
+
+                <div>
+                    <strong>Chamado resolvido</strong>
+
+                    <span>
+                        Notificar o solicitante quando o atendimento for concluído.
+                    </span>
+                </div>
+
+                <div class="form-check form-switch">
+
+                    <input class="form-check-input"
+                           type="checkbox"
+                           checked />
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <div class="settings-footer">
+
+            <button type="button"
+                    class="btn btn-primary">
+                Salvar configurações
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+@section Scripts {
+
+    <script src="~/js/pages/configuracoes.js"
+            asp-append-version="true">
+    </script>
+
+}
