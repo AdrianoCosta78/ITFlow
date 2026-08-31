@@ -1,25 +1,47 @@
 ﻿using ITFlow.Domain.Enums;
-using System;
-using System.Collections.Generic;
-using System.Text;
 using ITFlow.Domain.Services;
 
 namespace ITFlow.Domain.Entities
 {
     public class Chamado
     {
+        public Guid Id { get; private set; }
+
         public string Titulo { get; private set; }
         public string Descricao { get; private set; }
+
+        public Guid SolicitanteId { get; private set; }
+        public Usuario Solicitante { get; private set; } = null!;
+        public Guid CategoriaId { get; private set; }
+        public Categoria Categoria { get; private set; } = null!;
+        public Guid? EquipeId { get; private set; }
+        public Equipe? Equipe { get; private set; }
+        public Guid? TecnicoResponsavelId { get; private set; }
+        public Usuario? TecnicoResponsavel { get; private set; }
         public Urgencia Urgencia { get; private set; }
         public Impacto Impacto { get; private set; }
         public Prioridade Prioridade { get; private set; }
         public StatusChamado Status { get; private set; }
-        public Guid? TecnicoResponsavelId { get; private set; }
+
         public string? Solucao { get; private set; }
         public string? MotivoCancelamento { get; private set; }
-        public Guid Id { get; private set; }
 
-        public Chamado(string titulo, string descricao, Urgencia urgencia, Impacto impacto)
+        public DateTime DataAbertura { get; private set; }
+
+        private Chamado()
+        {
+            Titulo = string.Empty;
+            Descricao = string.Empty;
+        }
+
+        public Chamado(
+            string titulo,
+            string descricao,
+            Urgencia urgencia,
+            Impacto impacto,
+            Guid solicitanteId,
+            Guid categoriaId,
+            Guid? equipeId = null)
         {
             if (string.IsNullOrWhiteSpace(titulo))
             {
@@ -32,10 +54,28 @@ namespace ITFlow.Domain.Entities
                 throw new ArgumentException(
                     "A descrição do chamado é obrigatória.");
             }
+
+            if (solicitanteId == Guid.Empty)
+            {
+                throw new ArgumentException(
+                    "O solicitante do chamado é obrigatório.");
+            }
+
+            if (categoriaId == Guid.Empty)
+            {
+                throw new ArgumentException(
+                    "A categoria do chamado é obrigatória.");
+            }
+
             Id = Guid.NewGuid();
 
             Titulo = titulo;
             Descricao = descricao;
+
+            SolicitanteId = solicitanteId;
+            CategoriaId = categoriaId;
+            EquipeId = equipeId;
+
             Urgencia = urgencia;
             Impacto = impacto;
 
@@ -44,8 +84,10 @@ namespace ITFlow.Domain.Entities
                 impacto);
 
             Status = StatusChamado.Aberto;
-        }
 
+            DataAbertura = DateTime.UtcNow;
+        }
+        
         public void Assumir(Guid tecnicoId)
         {
             if (tecnicoId == Guid.Empty)
@@ -71,6 +113,7 @@ namespace ITFlow.Domain.Entities
                 throw new InvalidOperationException(
                     "Somente chamados em análise podem iniciar atendimento.");
             }
+
             Status = StatusChamado.EmAtendimento;
         }
 
@@ -81,6 +124,7 @@ namespace ITFlow.Domain.Entities
                 throw new InvalidOperationException(
                     "Somente chamados em atendimento podem aguardar usuário.");
             }
+
             Status = StatusChamado.AguardandoUsuario;
         }
 
@@ -91,6 +135,7 @@ namespace ITFlow.Domain.Entities
                 throw new InvalidOperationException(
                     "Somente chamados aguardando usuário podem retomar atendimento.");
             }
+
             Status = StatusChamado.EmAtendimento;
         }
 
@@ -101,6 +146,7 @@ namespace ITFlow.Domain.Entities
                 throw new InvalidOperationException(
                     "Somente chamados em atendimento podem ser resolvidos.");
             }
+
             if (string.IsNullOrWhiteSpace(solucao))
             {
                 throw new ArgumentException(
@@ -118,6 +164,7 @@ namespace ITFlow.Domain.Entities
                 throw new InvalidOperationException(
                     "Somente chamados resolvidos podem ser fechados.");
             }
+
             Status = StatusChamado.Fechado;
         }
 
@@ -128,6 +175,7 @@ namespace ITFlow.Domain.Entities
                 throw new InvalidOperationException(
                     "Somente chamados resolvidos podem retornar para atendimento.");
             }
+
             Status = StatusChamado.EmAtendimento;
         }
 

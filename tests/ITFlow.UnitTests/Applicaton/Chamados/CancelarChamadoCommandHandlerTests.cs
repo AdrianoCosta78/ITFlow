@@ -22,7 +22,9 @@ public class CancelarChamadoCommandHandlerTests
             "Computador sem internet",
             "O computador não consegue acessar a internet.",
             Urgencia.Alta,
-            Impacto.Baixo);
+            Impacto.Baixo,
+            Guid.NewGuid(),
+            Guid.NewGuid());
 
         var usuarioId = Guid.NewGuid();
 

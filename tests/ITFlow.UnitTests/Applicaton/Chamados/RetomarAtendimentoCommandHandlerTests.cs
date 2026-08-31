@@ -23,7 +23,9 @@ public class RetomarAtendimentoCommandHandlerTests
             "Computador sem internet",
             "O computador não consegue acessar a internet.",
             Urgencia.Alta,
-            Impacto.Baixo);
+            Impacto.Baixo,
+            Guid.NewGuid(),
+            Guid.NewGuid());
 
         var tecnicoId = Guid.NewGuid();
 

@@ -21,13 +21,17 @@ public class ListarChamadosQueryHandlerTests
                 "Computador sem internet",
                 "O computador não consegue acessar a internet.",
                 Urgencia.Alta,
-                Impacto.Baixo),
+                Impacto.Baixo,
+                Guid.NewGuid(),
+                Guid.NewGuid()),
 
             new Chamado(
                 "Erro no sistema de faturamento",
                 "Ao emitir a nota ocorre uma mensagem de erro.",
                 Urgencia.Media,
-                Impacto.Medio)
+                Impacto.Medio,
+                Guid.NewGuid(),
+                Guid.NewGuid())
         };
 
         chamadoRepositoryMock

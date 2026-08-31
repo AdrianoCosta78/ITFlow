@@ -16,7 +16,7 @@ namespace ITFlow.UnitTests.Domain
             var descricao = "O computador esta conectado à rede, mas não acessa a internet.";
 
             // Act
-            var chamado = new Chamado(titulo, descricao, Urgencia.Alta, Impacto.Baixo);
+            var chamado = new Chamado(titulo, descricao, Urgencia.Alta, Impacto.Baixo, Guid.NewGuid(), Guid.NewGuid());
             // Assert
             Assert.Equal(StatusChamado.Aberto, chamado.Status);
 
@@ -34,7 +34,9 @@ namespace ITFlow.UnitTests.Domain
                 titulo,
                 descricao,
                 Urgencia.Alta,
-                Impacto.Alto);
+                Impacto.Alto,
+                Guid.NewGuid(),
+                Guid.NewGuid());
 
             //Assert
             Assert.Equal(
@@ -55,7 +57,9 @@ namespace ITFlow.UnitTests.Domain
                     titulo,
                     descricao,
                     Urgencia.Alta,
-                    Impacto.Baixo));
+                    Impacto.Baixo,
+                    Guid.NewGuid(),
+                    Guid.NewGuid()));
 
             // Assert
             Assert.Equal(
@@ -75,12 +79,15 @@ namespace ITFlow.UnitTests.Domain
                     titulo,
                     descricao,
                     Urgencia.Alta,
-                    Impacto.Baixo));
+                    Impacto.Baixo,
+                    Guid.NewGuid(),
+                    Guid.NewGuid()));
             // Assert
             Assert.Equal(
                 "A descrição do chamado é obrigatória.",
                 excecao.Message);
         }
+
         [Fact]
         public void Assumir_ChamadoAberto_DeveAlterarStatusParaEmAnalise()
         {
@@ -89,7 +96,10 @@ namespace ITFlow.UnitTests.Domain
                 "Não consigo acessar a internet",
                 "O computador está conectado à rede, mas não acessa a internet.",
                 Urgencia.Alta,
-                Impacto.Baixo);
+                Impacto.Baixo,
+                Guid.NewGuid(),
+                Guid.NewGuid());    
+              
 
             var tecnicoId = Guid.NewGuid();
 
@@ -114,7 +124,9 @@ namespace ITFlow.UnitTests.Domain
                 "Não consigo acessar a internet",
                 "O computador está conectado à rede, mas não acessa a internet.",
                 Urgencia.Alta,
-                Impacto.Baixo);
+                Impacto.Baixo,
+                Guid.NewGuid(),
+                Guid.NewGuid());
 
             var tecnicoId = Guid.Empty;
 
@@ -136,7 +148,9 @@ namespace ITFlow.UnitTests.Domain
                 "Não consigo acessar a internet",
                 "O computador está conectado à rede, mas não acessa a internet.",
                 Urgencia.Alta,
-                Impacto.Baixo); 
+                Impacto.Baixo,
+                Guid.NewGuid(),
+                Guid.NewGuid());
             
             var primeiroTecnicoId = Guid.NewGuid();
             var segundoTEcnicoId = Guid.NewGuid();
@@ -162,7 +176,10 @@ namespace ITFlow.UnitTests.Domain
                 "Não consigo acessar a internet",
                 "O computador está conectado à rede, mas não acessa a internet.",
                 Urgencia.Alta,
-                Impacto.Baixo);
+                Impacto.Baixo,
+                Guid.NewGuid(),
+                Guid.NewGuid());
+                
 
             var tecnicoId = Guid.NewGuid();
 
@@ -185,7 +202,9 @@ namespace ITFlow.UnitTests.Domain
                 "Não consigo acessar a internet",
                 "O computador está conectado à rede, mas não acessa a internet.",
                 Urgencia.Alta,
-                Impacto.Baixo);
+                Impacto.Baixo,
+                Guid.NewGuid(),
+                Guid.NewGuid());
 
             // Act
             var excecao = Assert.Throws<InvalidOperationException>(() =>
@@ -205,7 +224,9 @@ namespace ITFlow.UnitTests.Domain
                 "Não consigo acessar a internet",
                 "O computador está conectado à rede, mas não acessa a internet.",
                 Urgencia.Alta,
-                Impacto.Baixo);
+                Impacto.Baixo,
+                Guid.NewGuid(),
+                Guid.NewGuid());
 
             chamado.Assumir(Guid.NewGuid());
             chamado.IniciarAtendimento();
@@ -227,7 +248,9 @@ namespace ITFlow.UnitTests.Domain
                 "Não consigo acessar a internet",
                 "O computador está conectado à rede, mas não acessa a internet.",
                 Urgencia.Alta,
-                Impacto.Baixo);
+                Impacto.Baixo,
+                Guid.NewGuid(),
+                Guid.NewGuid());
 
             chamado.Assumir(Guid.NewGuid());
             chamado.IniciarAtendimento();
@@ -250,7 +273,9 @@ namespace ITFlow.UnitTests.Domain
                 "Não consigo acessar a internet",
                 "O computador está conectado à rede, mas não acessa a internet.",
                 Urgencia.Alta,
-                Impacto.Baixo);
+                Impacto.Baixo,
+                Guid.NewGuid(),
+                Guid.NewGuid());
 
             chamado.Assumir(Guid.NewGuid());
             chamado.IniciarAtendimento();
@@ -278,7 +303,9 @@ namespace ITFlow.UnitTests.Domain
                 "Não consigo acessar a internet",
                 "O computador está conectado à rede, mas não acessa a internet.",
                 Urgencia.Alta,
-                Impacto.Baixo);
+                Impacto.Baixo,
+                Guid.NewGuid(),
+                Guid.NewGuid());
 
             chamado.Assumir(Guid.NewGuid());
             chamado.IniciarAtendimento();
@@ -302,7 +329,9 @@ namespace ITFlow.UnitTests.Domain
                 "Não consigo acessar a internet",
                 "O computador está conectado à rede, mas não acessa a internet.",
                 Urgencia.Alta,
-                Impacto.Baixo);
+                Impacto.Baixo,
+                Guid.NewGuid(),
+                Guid.NewGuid());
 
             chamado.Assumir(Guid.NewGuid());
             chamado.IniciarAtendimento();
@@ -326,7 +355,9 @@ namespace ITFlow.UnitTests.Domain
                 "Não consigo acessar a internet",
                 "O computador está conectado à rede, mas não acessa a internet.",
                 Urgencia.Alta,
-                Impacto.Baixo);
+                Impacto.Baixo,
+                Guid.NewGuid(),
+                Guid.NewGuid());
 
             // Act
             chamado.Cancelar(
@@ -350,7 +381,9 @@ namespace ITFlow.UnitTests.Domain
                 "Não consigo acessar a internet",
                 "O computador está conectado à rede, mas não acessa a internet.",
                 Urgencia.Alta,
-                Impacto.Baixo);
+                Impacto.Baixo,
+                Guid.NewGuid(),
+                Guid.NewGuid());
             // Act
             var excecao = Assert.Throws<ArgumentException>(() =>
                 chamado.Cancelar(""));
@@ -368,7 +401,9 @@ namespace ITFlow.UnitTests.Domain
                 "Não consigo acessar a internet",
                 "O computador está conectado à rede, mas não acessa a internet.",
                 Urgencia.Alta,
-                Impacto.Baixo);
+                Impacto.Baixo,
+                Guid.NewGuid(),
+                Guid.NewGuid());
             chamado.Assumir(Guid.NewGuid());
             // Act
             var excecao = Assert.Throws<InvalidOperationException>(() =>
@@ -387,7 +422,9 @@ namespace ITFlow.UnitTests.Domain
                 "Não consigo acessar a internet",
                 "O computador está conectado à rede, mas não acessa a internet.",
                 Urgencia.Alta,
-                Impacto.Baixo);
+                Impacto.Baixo,
+                Guid.NewGuid(),
+                Guid.NewGuid());
 
             // Assert
             Assert.NotEqual(

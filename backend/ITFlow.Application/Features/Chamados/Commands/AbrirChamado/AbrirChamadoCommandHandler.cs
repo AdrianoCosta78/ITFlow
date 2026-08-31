@@ -27,7 +27,9 @@ public class AbrirChamadoCommandHandler
             command.Titulo,
             command.Descricao,
             command.Urgencia,
-            command.Impacto);
+            command.Impacto,
+            command.SolicitanteId,
+            command.CategoriaId);
 
         await _chamadoRepository.AdicionarAsync(chamado);
 

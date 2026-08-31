@@ -29,7 +29,8 @@ public class AbrirChamadoCommandHandlerTests
             Descricao = "O computador não consegue acessar a internet.",
             Urgencia = Urgencia.Alta,
             Impacto = Impacto.Baixo,
-            SolicitanteId = Guid.NewGuid()
+            SolicitanteId = Guid.NewGuid(),
+            CategoriaId = Guid.NewGuid()
         };
 
         // Act
@@ -59,7 +60,8 @@ public class AbrirChamadoCommandHandlerTests
             Descricao = "O computador não consegue acessar a internet.",
             Urgencia = Urgencia.Alta,
             Impacto = Impacto.Baixo,
-            SolicitanteId = Guid.NewGuid()
+            SolicitanteId = Guid.NewGuid(),
+            CategoriaId = Guid.NewGuid()
         };
 
         // Act
@@ -95,7 +97,8 @@ public class AbrirChamadoCommandHandlerTests
             Descricao = "O computador não consegue acessar a internet.",
             Urgencia = Urgencia.Alta,
             Impacto = Impacto.Baixo,
-            SolicitanteId = solicitanteId
+            SolicitanteId = solicitanteId,
+            CategoriaId = Guid.NewGuid()
         };
 
         // Act
@@ -129,7 +132,8 @@ public class AbrirChamadoCommandHandlerTests
             Descricao = "O computador não consegue acessar a internet.",
             Urgencia = Urgencia.Alta,
             Impacto = Impacto.Baixo,
-            SolicitanteId = Guid.NewGuid()
+            SolicitanteId = Guid.NewGuid(),
+            CategoriaId = Guid.NewGuid()
         };
 
         // Act

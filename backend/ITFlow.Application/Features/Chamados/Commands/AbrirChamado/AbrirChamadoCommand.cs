@@ -1,7 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-using ITFlow.Domain.Enums;
+﻿using ITFlow.Domain.Enums;
 
 namespace ITFlow.Application.Features.Chamados.Commands.AbrirChamado;
 
@@ -14,4 +11,5 @@ public class AbrirChamadoCommand
     public Impacto Impacto { get; set; }
 
     public Guid SolicitanteId { get; set; }
+    public Guid CategoriaId { get; set; }
 }
