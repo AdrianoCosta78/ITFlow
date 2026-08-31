@@ -20,6 +20,11 @@ public class HistoricoChamadoConfiguration
         builder.Property(historico => historico.ChamadoId)
             .IsRequired();
 
+        builder.HasOne(historico => historico.Chamado)
+            .WithMany()
+            .HasForeignKey(historico => historico.ChamadoId)
+            .OnDelete(DeleteBehavior.Restrict);
+
         builder.Property(historico => historico.Acao)
             .IsRequired();
 
@@ -29,6 +34,11 @@ public class HistoricoChamadoConfiguration
 
         builder.Property(historico => historico.UsuarioId)
             .IsRequired();
+
+        builder.HasOne(historico => historico.Usuario)
+            .WithMany()
+            .HasForeignKey(historico => historico.UsuarioId)
+            .OnDelete(DeleteBehavior.Restrict);
 
         builder.Property(historico => historico.DataHora)
             .IsRequired();

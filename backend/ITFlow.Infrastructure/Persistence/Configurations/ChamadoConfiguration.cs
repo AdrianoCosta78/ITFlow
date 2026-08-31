@@ -35,8 +35,39 @@ public class ChamadoConfiguration : IEntityTypeConfiguration<Chamado>
         builder.Property(chamado => chamado.Status)
             .IsRequired();
 
+        builder.Property(chamado => chamado.SolicitanteId)
+            .IsRequired();
+        
+        builder.HasOne(chamado => chamado.Solicitante)
+            .WithMany()
+            .HasForeignKey(chamado => chamado.SolicitanteId)
+            .OnDelete(DeleteBehavior.Restrict);
+
+        builder.Property(chamado => chamado.CategoriaId)
+            .IsRequired();
+        builder.HasOne(chamado => chamado.Categoria)
+            .WithMany()
+            .HasForeignKey(chamado => chamado.CategoriaId)
+            .OnDelete(DeleteBehavior.Restrict);
+
+        builder.Property(chamado => chamado.EquipeId)
+            .IsRequired(false);
+
+        builder.HasOne(chamado => chamado.Equipe)
+            .WithMany()
+            .HasForeignKey(chamado => chamado.EquipeId)
+            .OnDelete(DeleteBehavior.Restrict);
+
+        builder.Property(chamado => chamado.DataAbertura)
+            .IsRequired();
+
         builder.Property(chamado => chamado.TecnicoResponsavelId)
             .IsRequired(false);
+
+        builder.HasOne(chamado => chamado.TecnicoResponsavel)
+            .WithMany()
+            .HasForeignKey(chamado => chamado.TecnicoResponsavelId)
+            .OnDelete(DeleteBehavior.Restrict);
 
         builder.Property(chamado => chamado.Solucao)
             .HasMaxLength(4000)
