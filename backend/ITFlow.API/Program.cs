@@ -13,6 +13,11 @@ using ITFlow.Application.Features.Chamados.Commands.ResolverChamado;
 using ITFlow.Application.Features.Chamados.Commands.FecharChamado;
 using ITFlow.Application.Features.Chamados.Commands.CancelarChamado;
 using ITFlow.Application.Features.Chamados.Queries.ListarHistoricoChamado;
+using ITFlow.Infrastructure.Persistence;
+using ITFlow.Infrastructure.Persistence.Seeds;
+using ITFlow.Application.Interfaces.Services;
+using ITFlow.Infrastructure.Services;
+
 
 
 var builder = WebApplication.CreateBuilder(args);
@@ -41,9 +46,53 @@ builder.Services.AddScoped<ResolverChamadoCommandHandler>();
 builder.Services.AddScoped<FecharChamadoCommandHandler>();
 builder.Services.AddScoped<CancelarChamadoCommandHandler>();
 builder.Services.AddScoped<ListarHistoricoChamadoQueryHandler>();
+builder.Services.AddScoped<IPasswordHasherService, PasswordHasherService>();
 
 
 var app = builder.Build();
+using (var scope = app.Services.CreateScope())
+{
+    var context = scope.ServiceProvider
+        .GetRequiredService<ITFlowDbContext>();
+
+    await EquipeSeed.SeedAsync(context);
+    await CategoriaSeed.SeedAsync(context);
+}
+
+using (var scope = app.Services.CreateScope())
+{
+    var context = scope.ServiceProvider
+        .GetRequiredService<ITFlowDbContext>();
+
+    await EquipeSeed.SeedAsync(context);
+}
+
+using (var scope = app.Services.CreateScope())
+{
+    var context = scope.ServiceProvider
+        .GetRequiredService<ITFlowDbContext>();
+
+    var passwordHasher = scope.ServiceProvider
+        .GetRequiredService<IPasswordHasherService>();
+
+    await EquipeSeed.SeedAsync(context);
+    await CategoriaSeed.SeedAsync(context);
+    await UsuarioSeed.SeedAsync(context, passwordHasher);
+}
+
+using (var scope = app.Services.CreateScope())
+{
+    var context = scope.ServiceProvider
+        .GetRequiredService<ITFlowDbContext>();
+
+    var passwordHasher = scope.ServiceProvider
+        .GetRequiredService<IPasswordHasherService>();
+
+    await EquipeSeed.SeedAsync(context);
+    await CategoriaSeed.SeedAsync(context);
+    await UsuarioSeed.SeedAsync(context, passwordHasher);
+    await RegraSlaSeed.SeedAsync(context);
+}
 
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
